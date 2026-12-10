@@ -1,7 +1,12 @@
 # Muse AI
 # Loon remote rule set; select the policy in Loon.
 DOMAIN-SUFFIX,muse.ai
-DOMAIN,production.museai.com
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,ecto1usercontent.com
+DOMAIN-SUFFIX,meta-agents-apps.workers.dev
 DOMAIN,connect.facebook.net
 DOMAIN,meta-ohttp-config-prod.fastly-edge.com
 DOMAIN,meta-ohttp-relay-prod.fastly-edge.com

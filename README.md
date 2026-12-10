@@ -8,9 +8,9 @@
 
 | 规则集 | 文件 | 条目数 | 规则类型 | Raw 订阅直链 |
 | --- | --- | ---: | --- | --- |
-| Muse AI | [`MuseAI.list`](./MuseAI.list) | 7 | `DOMAIN-SUFFIX` ×3、`DOMAIN` ×4 | `https://raw.githubusercontent.com/ka1er/loon-rules/main/MuseAI.list` |
+| Muse AI | [`MuseAI.list`](./MuseAI.list) | 12 | `DOMAIN-SUFFIX` ×9、`DOMAIN` ×3 | `https://raw.githubusercontent.com/ka1er/loon-rules/main/MuseAI.list` |
 
-> `MuseAI.list` 涵盖 `muse.ai`、`production.museai.com` 以及相关的 `facebook.com`、`fbcdn.net`、`connect.facebook.net` 与 Meta OHTTP Fastly 域名。
+> `MuseAI.list` 涵盖 `muse.ai`、`museai.com`、`meta.ai`、`meta.com`（认证/账户中心）、`metaaiusercontent.com`、`ecto1usercontent.com`、`meta-agents-apps.workers.dev` 以及相关的 `facebook.com`、`fbcdn.net`、`connect.facebook.net` 与 Meta OHTTP Fastly 域名（建议绑定日本、美国或台湾等 Muse 官方支持区出口，避免跨地区出口分裂）。
 
 ## Loon 导入方式
 
