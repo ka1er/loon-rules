@@ -10,8 +10,14 @@
 | --- | --- | --- | --- |
 | AI 自定义合集 | [`AI_Custom.list`](./AI_Custom.list) | Antigravity / Gemini / Muse & Meta AI / Copilot / Context7 / CF 验证与 `linux.do` | `https://raw.githubusercontent.com/ka1er/loon-rules/main/AI_Custom.list` |
 | 国内直连补充 | [`Direct_Custom.list`](./Direct_Custom.list) | 115 网盘与 CDN、PS5 下载、滴答、坚果云、得到、移动云盘等 | `https://raw.githubusercontent.com/ka1er/loon-rules/main/Direct_Custom.list` |
-| 外网代理补充 | [`Proxy_Custom.list`](./Proxy_Custom.list) | 易被国内规则集误判的海外站与开发工具（`assrt.net` / `onedrive.live.com` 等） | `https://raw.githubusercontent.com/ka1er/loon-rules/main/Proxy_Custom.list` |
+| 外网代理补充 | [`Proxy_Custom.list`](./Proxy_Custom.list) | 易被国内规则集误判的海外站、开发工具与任天堂域名 | `https://raw.githubusercontent.com/ka1er/loon-rules/main/Proxy_Custom.list` |
 | Muse AI（专项保留） | [`MuseAI.list`](./MuseAI.list) | Muse / Meta AI 独立规则集（已并入 `AI_Custom.list`，保留兼容） | `https://raw.githubusercontent.com/ka1er/loon-rules/main/MuseAI.list` |
+
+## 自定义插件一览
+
+| 插件 | 文件 | 说明 | Raw 插件直链 |
+| --- | --- | --- | --- |
+| 滴滴去广告（保留领券活动版） | [`plugins/Didi_KeepCoupons.lpx`](./plugins/Didi_KeepCoupons.lpx) | 基于可莉版精简：去除追踪/金融借钱/弹窗广告，完整放行打车完单抽券与 5 折活动领券页 | `https://raw.githubusercontent.com/ka1er/loon-rules/main/plugins/Didi_KeepCoupons.lpx` |
 
 ## Loon 导入方式
 
