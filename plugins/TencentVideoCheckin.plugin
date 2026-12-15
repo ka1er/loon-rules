@@ -1,0 +1,42 @@
+#!name = 腾讯视频 · 抓取与每日任务 (Loon修复版)
+#!desc = 在「腾讯视频」App 进会员中心抓 Cookie；QQ/网页登录再在 Safari 桌面版登 v.qq.com 抓一次 NewRefresh 即可长期自动续期。每天 00:02 一次跑完 续期+签到 → 抽奖 → 领券 → 金币中心，五个开关独立。
+#!openUrl = https://apps.apple.com/app/id458318329
+#!author = WowYiJiu (原作) / MaYIHEI (上游) / TomCatXue / ka1er (修复)
+#!homepage = https://github.com/TomCatXue/MyCookieCenter
+#!icon = https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/refs/heads/main/icons/tencent_video.png
+#!system = iOS,iPadOS
+#!type = normal
+#!version = 1.5.0-fix1
+#!date = 2026-12-16 00:55
+#!loon_version = 3.5.1(983)
+#!tag = 腾讯视频,签到,V力值,抽奖,领券,金币中心,Cookie
+
+# =================== 独立开关 ===================
+
+[Argument]
+capture = switch, true, tag = 抓取Cookie, desc = 打开腾讯视频进会员中心（或 Safari 桌面版登 v.qq.com）抓凭据，验收续期成功后可关掉
+checkin = switch, true, tag = 每日签到, desc = 每次任务先续期再签到领 V力值
+lottery = switch, true, tag = V力值抽奖, desc = 每次任务自动抽一次，中奖推送 CDKey 与兑换链接
+coupon = switch, true, tag = 每日领券, desc = 每次任务试领电影票 / 美团券包等福利券，有货就领
+goldcoin = switch, true, tag = 金币中心, desc = 大转盘 / 盲盒 / 老虎机 的每日登录 + 抽奖（广告任务做不了）
+
+# =================== 脚本规则 ===================
+
+[Script]
+# 抓取网页续期体：Safari 桌面版登录 v.qq.com 触发 NewRefresh 时捕获完整 URL + Cookie + Body（供 QQ/网页登录通道 B 自动续期）
+request if ${url} ~= /^https:\/\/pbaccess\.video\.qq\.com\/trpc\.video_account_login\.web_login_trpc\.WebLoginTrpc\/NewRefresh/i then script("https://raw.githubusercontent.com/ka1er/loon-rules/main/scripts/tenvideo.js?v=20261216a", {${capture}, ${checkin}, ${lottery}, ${coupon}, ${goldcoin}}) with enable=${capture}, tag="腾讯视频 网页续期抓取", requires_body=true, img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/refs/heads/main/icons/tencent_video.png"
+
+# 抓取 Cookie：App 会员中心 WebView 的请求都带登录态，命中即增量合并保存
+# 覆盖 vip（会员中心任务列表）、pbaccess、access、film、m、activity 六个域（排除上方 NewRefresh 防重复触发）
+request if ${url} ~= /^https:\/\/(vip|pbaccess|access|film|m|activity)\.video\.qq\.com\/(?!trpc\.video_account_login\.web_login_trpc\.WebLoginTrpc\/NewRefresh)/i then script("https://raw.githubusercontent.com/ka1er/loon-rules/main/scripts/tenvideo.js?v=20261216a", {${capture}, ${checkin}, ${lottery}, ${coupon}, ${goldcoin}}) with enable=${capture}, tag="腾讯视频 Cookie", img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/refs/heads/main/icons/tencent_video.png"
+
+# 续期收割：App/网页自己调续期接口时，把滚动后的 vusession / vurefresh / Set-Cookie 收下来
+response if ${url} ~= /^https:\/\/pbaccess\.video\.qq\.com\/(trpc\.anywhere_door\.account\.Account\/Refresh|trpc\.video_account_login\.web_login_trpc\.WebLoginTrpc\/NewRefresh)/i then script("https://raw.githubusercontent.com/ka1er/loon-rules/main/scripts/tenvideo.js?v=20261216a", {${capture}, ${checkin}, ${lottery}, ${coupon}, ${goldcoin}}) with enable=${capture}, tag="腾讯视频 续期收割", requires_body=true
+
+# 每日任务：00:02 起跑，一个进程里依次跑完 续期+签到 → 抽奖 → 领券 → 金币中心，最后只发一条通知
+cron "2 0 * * *" then script("https://raw.githubusercontent.com/ka1er/loon-rules/main/scripts/tenvideo.js?v=20261216a", {${capture}, ${checkin}, ${lottery}, ${coupon}, ${goldcoin}}) with tag="腾讯视频每日任务", img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/refs/heads/main/icons/tencent_video.png"
+
+# =================== MITM ===================
+
+[MitM]
+hostname = vip.video.qq.com, pbaccess.video.qq.com, access.video.qq.com, film.video.qq.com, m.video.qq.com, activity.video.qq.com
