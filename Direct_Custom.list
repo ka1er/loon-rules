@@ -1,0 +1,12 @@
+# Domestic & Direct Custom Rules
+# Bind to DIRECT in Loon.
+DOMAIN-SUFFIX,115.com
+DOMAIN-SUFFIX,115cdn.net
+DOMAIN-SUFFIX,115img.com
+DOMAIN-SUFFIX,dl.playstation.net
+DOMAIN-SUFFIX,dida365.com
+DOMAIN-SUFFIX,jianguoyun.com
+DOMAIN-SUFFIX,biji.com
+DOMAIN-SUFFIX,chinamobile.com
+DOMAIN-SUFFIX,yun.139.com
+DOMAIN-SUFFIX,mcloud.139.com

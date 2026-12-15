@@ -1,0 +1,9 @@
+# Overseas Proxy Custom Rules
+# Bind to your general proxy group in Loon.
+DOMAIN-SUFFIX,assrt.net
+DOMAIN-SUFFIX,onedrive.live.com
+DOMAIN-SUFFIX,t3.codes
+DOMAIN-SUFFIX,t3coderelay.com
+DOMAIN-SUFFIX,usemagpie.ai
+DOMAIN-SUFFIX,javbus.com
+DOMAIN-SUFFIX,javbus.co
