@@ -254,7 +254,7 @@ if (typeof $request !== 'undefined') {
       // deviceToken 是设备级全局值，不区分账号，存全局 key
       if (url.includes('/ycloud/signin/page/receiveV3')) {
         const body = $request.body || '';
-        const deviceToken = parseDeviceTokenFromBody(body);
+        const deviceToken = parseDeviceTokenFromBody(body) || getHeader($request.headers, 'deviceId');
         const captured = [];
         if (deviceToken) {
           $persistentStore.write(deviceToken, TOKEN_KEY);
