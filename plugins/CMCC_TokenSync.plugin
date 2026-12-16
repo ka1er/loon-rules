@@ -1,0 +1,34 @@
+#!name = 中国移动 · 票据捕获与青龙上报
+#!desc = 进入中国移动 App「签到领流量」页面时自动提取 appTokenLogin 的 app_token，支持总开关与自动上报开关，经青龙 Open API 更新 CMCC_APP_TOKEN 并触发保活验证。与去广告插件完全解耦，仅对 wx.10086.cn 生效。
+#!author = ka1er
+#!homepage = https://github.com/ka1er/loon-rules
+#!icon = https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/10086.png
+#!system = iOS,iPadOS
+#!type = normal
+#!version = 1.0.0
+#!date = 2026-12-16
+#!loon_version = 3.5.1(983)
+#!tag = 中国移动,签到,青龙,Cookie,自动上报
+
+# =================== 开关与参数 ===================
+
+[Argument]
+capture = switch, true, tag = 凭据捕获总开关, desc = 打开后进入中国移动「签到领流量」自动提取 app_token；抓完如想停用可随时关闭
+autoReport = switch, true, tag = 自动上报青龙, desc = 开启后自动把新票据写入青龙环境变量；关闭则仅本地缓存并弹窗提示
+triggerKeepalive = switch, true, tag = 上报后立即保活, desc = 更新变量后自动触发青龙保活任务验证票据并刷新 JWT 缓存
+qlUrl = input, "", tag = 青龙地址, desc = 例如 http://192.168.1.10:5700（不含末尾斜杠）
+qlClientId = input, "", tag = 青龙 Client ID, desc = 青龙系统设置 → 应用设置新建应用获取（需环境变量与定时任务权限）
+qlClientSecret = input, "", tag = 青龙 Client Secret, desc = 对应青龙应用的 Client Secret
+qlEnvName = input, "CMCC_APP_TOKEN", tag = 青龙变量名, desc = 要同步写入的青龙环境变量名，默认 CMCC_APP_TOKEN
+qlCronKeyword = input, "cmcc_keepalive", tag = 保活任务关键词, desc = 自动触发的青龙保活任务搜索关键词，留空则不触发
+qlNode = input, "", tag = 上报出口节点(可选), desc = 留空按分流规则走；经内置 Tailscale 节点访问可填 Tailscale
+
+# =================== 脚本规则 ===================
+
+[Script]
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin(?:\?|$)/i then script("https://raw.githubusercontent.com/ka1er/loon-rules/main/scripts/cmcc_token_sync.js?v=20261216a", {${capture}, ${autoReport}, ${triggerKeepalive}, ${qlUrl}, ${qlClientId}, ${qlClientSecret}, ${qlEnvName}, ${qlCronKeyword}, ${qlNode}}) with enable=${capture}, tag="中国移动·票据捕获上报", requires_body=true, timeout=15, img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/10086.png"
+
+# =================== MITM ===================
+
+[MitM]
+hostname = wx.10086.cn

@@ -18,6 +18,7 @@
 | 插件 | 文件 | 说明 | Raw 插件直链 |
 | --- | --- | --- | --- |
 | 滴滴去广告（保留领券活动版） | [`plugins/Didi_KeepCoupons.lpx`](./plugins/Didi_KeepCoupons.lpx) | 基于可莉版精简：去除追踪/金融借钱/弹窗广告，完整放行打车完单抽券与 5 折活动领券页 | `https://raw.githubusercontent.com/ka1er/loon-rules/main/plugins/Didi_KeepCoupons.lpx` |
+| 中国移动票据捕获与青龙上报 | [`plugins/CMCC_TokenSync.plugin`](./plugins/CMCC_TokenSync.plugin) | 仅 Hook `wx.10086.cn/qwhdsso/appTokenLogin`，带捕获/自动上报/立即保活独立开关，通过青龙 Open API 更新 `CMCC_APP_TOKEN` | `https://raw.githubusercontent.com/ka1er/loon-rules/main/plugins/CMCC_TokenSync.plugin` |
 
 ## Loon 导入方式
 
