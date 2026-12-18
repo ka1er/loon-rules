@@ -1,27 +1,35 @@
-#!name = 移动云盘活动任务 (Loon修复版)
-#!desc = 自动捕获 Authorization/设备令牌/UA，签到+任务领云朵+商品抢兑；签到与抢兑均使用 Loon 原生脚本，无需青龙环境。
-#!author = TomCatXue
-#!homepage = https://github.com/TomCatXue/MyCookieCenter
+#!name = 移动云盘 · 凭据捕获与青龙上报
+#!desc = 打开移动云盘 App 首页与「签到领云朵」页时自动捕获 Authorization、设备令牌与真机 UA，经青龙 Open API 自动写入并启用 YDYP_AUTH，凭据齐备后自动启用并触发青龙移动云盘签到任务验证。日常签到与抢兑由青龙 ql_script/ydyp.js 统一执行。
+#!author = ka1er (上游: TomCatXue)
+#!homepage = https://github.com/ka1er/loon-rules
 #!icon = https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/10086.png
-#!tag = 中国移动,移动云盘,签到,自动化
+#!system = iOS,iPadOS
 #!type = normal
-#!version = 1.2.0-fix2
-#!date = 2026-12-15 16:52
+#!version = 2.0.0
+#!date = 2026-12-18
+#!loon_version = 3.5.1(983)
+#!tag = 中国移动,移动云盘,签到,青龙,Cookie,自动上报
+
+# =================== 开关与参数 ===================
 
 [Argument]
-capture = switch,true,tag=凭据捕获,desc=打开移动云盘App首页自动捕获 Authorization/设备令牌/UA 并同步呆呆面板，抓完建议关闭
-sign = switch,true,tag=每日签到,desc=每天08:05自动签到
-taskCloud = switch,true,tag=任务领云朵,desc=自动完成任务中心任务并领取云朵（含翻倍/复活卡/膨胀/备份）
-exchange = switch,true,tag=商品抢兑,desc=按下方 cron 自动抢兑商品，抢兑成功后自动领奖
-exchangeCron = input,"59 9,15,23 * * *",tag=抢兑Cron,desc=抢兑定时表达式，默认 59 9,15,23 * * *（0/10/16 点前 1 分钟预热）
-auth = input,"",tag=手动凭据(可选),desc=未捕获到 ydyp_data 时填写，格式：手机号@Authorization
-prizes = input,"",tag=抢兑商品ID(可选),desc=英文逗号分隔的 prizeId；留空仅查询商品与余量
+capture = switch, true, tag = 凭据捕获总开关, desc = 打开移动云盘 App 首页和「签到领云朵」自动捕获凭据；抓完同步成功可随时关闭
+autoReport = switch, true, tag = 自动上报青龙, desc = 开启后自动把合并后的 ydyp_data 写入并启用青龙环境变量；关闭则仅本地保存并提示
+triggerSign = switch, true, tag = 齐备后触发签到, desc = 当 Authorization 与设备令牌均齐备并同步青龙后，自动启用并跑一次青龙移动云盘签到验证
+qlUrl = input, "", tag = 青龙地址, desc = 例如 http://192.168.1.10:5700（不含末尾斜杠）
+qlClientId = input, "", tag = 青龙 Client ID, desc = 青龙系统设置 → 应用设置获取（需环境变量与定时任务权限）
+qlClientSecret = input, "", tag = 青龙 Client Secret, desc = 对应青龙应用的 Client Secret
+qlEnvName = input, "YDYP_AUTH", tag = 青龙变量名, desc = 要同步写入的青龙环境变量名，默认 YDYP_AUTH
+qlCronKeyword = input, "移动云盘签到", tag = 签到任务关键词, desc = 齐备后自动启用并触发的青龙签到任务关键词，留空则不触发
+qlNode = input, "", tag = 上报出口节点(可选), desc = 留空按分流规则走（勿手填 Tailscale，避免 Loon 3.5.4 报 stableId 错误）
+
+# =================== 脚本规则 ===================
 
 [Script]
-request if ${url} ~= /^https?:\/\/user-njs\.yun\.139\.com\/user\//i then script("https://raw.githubusercontent.com/ka1er/loon-rules/main/scripts/yundisk.cookie.js?v=20261215b") with enable=${capture}, tag="移动云盘·凭据捕获", img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/10086.png"
-request if ${url} ~= /^https?:\/\/(?:mrp|m)\.mcloud\.139\.com\/ycloud\/signin\/page\/receiveV3/i then script("https://raw.githubusercontent.com/ka1er/loon-rules/main/scripts/yundisk.cookie.js?v=20261215b") with enable=${capture}, tag="移动云盘·设备令牌捕获", img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/10086.png", requires_body=true
-cron "5 8 * * *" then script("https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/tools/yundisk/ydyp.loon.js?v=34b8184a", "mode=sign&auth=${auth}&taskCloud=${taskCloud}") with enable=${sign}, timeout=180, tag="移动云盘·每日签到", img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/10086.png"
-cron ${exchangeCron} then script("https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/tools/yundisk/ydyp.loon.js?v=34b8184a", "mode=exchange&auth=${auth}&prizes=${prizes}") with enable=${exchange}, timeout=300, tag="移动云盘·商品抢兑", img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/10086.png"
+request if ${url} ~= /^https?:\/\/user-njs\.yun\.139\.com\/user\//i then script("https://raw.githubusercontent.com/ka1er/loon-rules/main/scripts/yundisk.cookie.js?v=20261218a", {${capture}, ${autoReport}, ${triggerSign}, ${qlUrl}, ${qlClientId}, ${qlClientSecret}, ${qlEnvName}, ${qlCronKeyword}, ${qlNode}}) with enable=${capture}, tag="移动云盘·凭据捕获", timeout=15, img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/10086.png"
+request if ${url} ~= /^https?:\/\/(?:mrp|m)\.mcloud\.139\.com\/ycloud\/signin\/page\/receiveV3/i then script("https://raw.githubusercontent.com/ka1er/loon-rules/main/scripts/yundisk.cookie.js?v=20261218a", {${capture}, ${autoReport}, ${triggerSign}, ${qlUrl}, ${qlClientId}, ${qlClientSecret}, ${qlEnvName}, ${qlCronKeyword}, ${qlNode}}) with enable=${capture}, tag="移动云盘·设备令牌捕获", requires_body=true, timeout=15, img_url="https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/10086.png"
+
+# =================== MITM ===================
 
 [MitM]
 hostname = user-njs.yun.139.com, mrp.mcloud.139.com, m.mcloud.139.com
