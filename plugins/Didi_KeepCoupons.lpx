@@ -1,5 +1,5 @@
 #!name=滴滴去广告（仅留输入框上方领券条）
-#!desc=基于可莉完整版定制：彻底移除开屏广告、底部电影票/立减券/会员推荐卡片、金融借钱推广与弹窗；唯独精准保留叫车输入框上方的打车领券/5折活动条（communicate_card）及「我的」优惠卡券，不拦截活动落地页。
+#!desc=基于可莉完整版定制：彻底移除开屏广告、底部电影票/立减券/推广卡片、金融借钱推广与弹窗；精准保留叫车输入框上方的打车领券/5折活动条（communicate_card）及「我的」会员通道与优惠卡券，不拦截活动落地页。
 #!openUrl=https://apps.apple.com/app/id554499054
 #!author=ka1er（基于 iKeLee 精准定制）
 #!tag=去广告
@@ -7,7 +7,7 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://github.com/ka1er/loon-rules
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DiDi.png
-#!date=2026-12-15 12:30:00
+#!date=2026-12-19 12:55:00
 
 [Rule]
 DOMAIN, gwp.xiaojukeji.com, REJECT
@@ -29,8 +29,8 @@ response if ${url} ~= /^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core\?
 response if ${url} ~= /^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\?/i then response.json.delete(["data.disorder_cards.not_login_bottom_bar", "data.disorder_cards.riding_code_card", "data.order_cards", "data.disorder_cards.car_icon.data.icon_info_new_agreement", "data.disorder_cards.guess_card", "data.disorder_cards.scene_list_card"])
 response if ${url} ~= /^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow\?/i then response.json.delete(["data.order_cards.new_loss_banner_card", "data.order_cards.call_car_card_80"])
 
-# 5. 精简「我的」页面（去金融借钱，保留优惠卡券/优惠券/省钱套餐/天天神券）
-response if ${url} ~= /^https:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/layout/i then response.json.jq(".data |= (.instances |= (to_entries | map(select(.key as $k | [\"center_base_info_card\", \"center_tool_card\", \"center_wallet_finance_card\", \"center_order_related_card\"] | index($k))) | from_entries)) | .data.instances.center_wallet_finance_card.data.view_info |= map(select(.title == \"优惠卡券\" or .title == \"优惠券\" or .title == \"省钱套餐\" or .title == \"天天神券\"))")
+# 5. 精简「我的」页面（去营销卡片与金融借钱，保留会员通道与优惠卡券/优惠券/省钱套餐/天天神券）
+response if ${url} ~= /^https:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/layout/i then response.json.jq(".data |= (.instances |= (to_entries | map(select(.key as $k | [\"center_base_info_card\", \"center_member_card\", \"center_tool_card\", \"center_wallet_finance_card\", \"center_order_related_card\"] | index($k))) | from_entries)) | .data.instances.center_wallet_finance_card.data.view_info |= map(select(.title == \"优惠卡券\" or .title == \"优惠券\" or .title == \"省钱套餐\" or .title == \"天天神券\"))")
 
 # 6. 打车内页、拼车、顺风车、代驾、货运与地图推荐广告净化
 response if ${url} ~= /^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\?/i then response.json.delete("data.instances.dache_main_core_icon")
