@@ -18,6 +18,7 @@
 | 插件 | 文件 | 说明 | Raw 插件直链 |
 | --- | --- | --- | --- |
 | 滴滴去广告（仅留输入框上方领券条） | [`plugins/Didi_KeepCoupons.lpx`](./plugins/Didi_KeepCoupons.lpx) | 基于可莉版精简：去除开屏/追踪/底部推广/金融借钱与弹窗广告，保留输入框上方领券条及「我的」会员通道与优惠卡券 | `https://raw.githubusercontent.com/ka1er/loon-rules/main/plugins/Didi_KeepCoupons.lpx` |
+| Jump 去开屏（纯净版） | [`plugins/Jump_SplashClean.lpx`](./plugins/Jump_SplashClean.lpx) | 仅拦截 Jump 开屏与推荐广告配置，彻底剔除原版误杀美团/拼多多/淘宝图片 CDN 的规则 | `https://raw.githubusercontent.com/ka1er/loon-rules/main/plugins/Jump_SplashClean.lpx` |
 | 中国移动票据捕获与青龙上报 | [`plugins/CMCC_TokenSync.plugin`](./plugins/CMCC_TokenSync.plugin) | 仅 Hook `wx.10086.cn/qwhdsso/appTokenLogin`，带捕获/自动上报/立即保活独立开关，通过青龙 Open API 更新 `CMCC_APP_TOKEN` | `https://raw.githubusercontent.com/ka1er/loon-rules/main/plugins/CMCC_TokenSync.plugin` |
 
 ## Loon 导入方式

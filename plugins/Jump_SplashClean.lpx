@@ -1,0 +1,23 @@
+#!name=Jump去开屏（纯净版）
+#!desc=基于原版 Jump 去广告精简：仅移除 Jump 开屏广告与推荐广告配置，彻底剔除误杀美团/拼多多/淘宝图片 CDN 的规则。
+#!openUrl=https://apps.apple.com/app/id1529434108
+#!author=ka1er（基于 MoonYuki 精简定制）
+#!tag=去广告
+#!system=iOS, iPadOS
+#!loon_version=3.5.1(998)
+#!homepage=https://github.com/ka1er/loon-rules
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jump.png
+#!date=2026-12-22 18:30:00
+
+[Rule]
+DOMAIN, jp.ad.gameley.com, REJECT
+DOMAIN, zlsdk.1rtb.net, REJECT
+DOMAIN, toblog.ctobsnssdk.com, REJECT
+DOMAIN-SUFFIX, admobile.top, REJECT
+
+[Rewrite]
+response if ${url} ~= /^https?:\/\/switch\.jumpvg\.com\/jump\/getlaunchad\/v2(?:\?.*)?$/i then response.json.jq("del(.data.adList)|.data.launchAd.showType=0")
+response if ${url} ~= /^https?:\/\/switch\.jumpvg\.com\/jump\/recommend\/ad_conf(?:\?.*)?$/i then response.json.jq(".data=[]")
+
+[MitM]
+hostname = switch.jumpvg.com
